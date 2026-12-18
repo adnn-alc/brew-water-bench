@@ -151,7 +151,7 @@ td{padding:.65rem .75rem;border-top:1px solid var(--line);vertical-align:top}
 tr:first-child td{border-top:0}
 td.num{white-space:nowrap}
 .ev{font:600 .78rem var(--f-body);white-space:nowrap}
-.ev.a{color:var(--good)} .ev.b{color:var(--warn)} .ev.c{color:var(--muted)}
+.ev.a{color:var(--good)} .ev.b{color:var(--warn)} .ev.c{color:var(--muted)} .ev.d{color:var(--accent)}
 ol.steps{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.4rem}
 ul.plain{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.4rem}
 .sources{columns:2 320px;column-gap:2rem;font-size:.86rem;padding-left:1.1rem;margin:0}
@@ -178,6 +178,24 @@ select{width:100%;font:500 .95rem var(--f-body);padding:.5rem .55rem;background:
 .kit-row small{display:block;color:var(--muted);font:.72rem var(--f-mono)}
 .kit-row input[type=checkbox]{width:1.1rem;height:1.1rem;accent-color:var(--accent)}
 .kit-row select{width:auto;font-size:.8rem;padding:.3rem}
+.drops{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.drop-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem .8rem;align-items:center;padding:.55rem .7rem;border-top:1px solid var(--line)}
+.drop-row:first-child{border-top:0}
+.drop-row small{display:block;color:var(--muted);font-size:.78rem}
+.stepper{display:flex;align-items:center;gap:.3rem}
+.stepper button{width:2rem;height:2rem;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:600 1rem var(--f-body);cursor:pointer}
+.stepper input{width:3.6rem;text-align:center}
+.calib{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;grid-column:1/-1;font-size:.8rem;color:var(--muted)}
+.calib input{width:4.2rem;padding:.25rem .4rem;font-size:.85rem}
+.cupres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.cupres div{background:var(--sunk);border-radius:4px;padding:.6rem .7rem;display:flex;flex-direction:column;gap:.1rem}
+.cupres b{font:600 1.35rem var(--f-mono);font-variant-numeric:tabular-nums}
+.cupres span{font-size:.78rem;color:var(--muted)}
+.acts{display:flex;gap:.5rem;flex-wrap:wrap}
+.log{display:flex;flex-direction:column;gap:.5rem}
+.log-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem .8rem;align-items:center;padding:.6rem .7rem;border:1px solid var(--line);border-radius:4px;background:var(--surface);font-size:.88rem}
+.log-item small{display:block;color:var(--muted);font:.76rem var(--f-mono)}
+.empty{color:var(--muted);font-size:.9rem}
 .fields.b3{grid-template-columns:2fr 1fr 1fr}
 @media (max-width:560px){.fields.b3{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -186,7 +204,7 @@ select{width:100%;font:500 .95rem var(--f-body);padding:.5rem .55rem;background:
 
 <nav><div class="wrap" id="navlinks">
   <a class="brand" href="#top"><svg viewBox="0 0 32 40" aria-hidden="true"><path d="M16 0C7.5 12.5 0 21 0 30.5a16 16 0 0 0 32 0C32 21 24.5 12.5 16 0z"/></svg>Brew Water Bench</a>
-  <a href="#start">Start</a><a href="#bench">Map + mixer</a><a href="#minerals">Minerals</a><a href="#together">How it fits</a><a href="#recipes">Recipes</a><a href="#apax">Apax-style</a><a href="#pairing">By coffee</a><a href="#machine">Espresso machine</a><a href="#taste">Dial in by taste</a><a href="#products">Products</a><a href="#sources">Sources</a>
+  <a href="#start">Start</a><a href="#bench">Map + mixer</a><a href="#minerals">Minerals</a><a href="#together">How it fits</a><a href="#recipes">Recipes</a><a href="#apax">Apax-style</a><a href="#pairing">By coffee</a><a href="#cup">Dose the cup</a><a href="#machine">Espresso machine</a><a href="#taste">Dial in by taste</a><a href="#products">Products</a><a href="#sources">Sources</a>
 </div><div class="prog" id="prog"></div></nav>
 
 <header class="hero" id="top"><div class="wrap">
@@ -365,16 +383,65 @@ select{width:100%;font:500 .95rem var(--f-body);padding:.5rem .55rem;background:
 <section id="pairing"><div class="wrap">
   <div class="sec-head">
     <h2>Starting points by coffee</h2>
-    <p class="lede">Nobody has published controlled data matching water to origin. What exists is product guidance, a few blind tastings and practitioner habit. Each row says where it comes from.</p>
+    <p class="lede">Nobody has published controlled data matching water to origin. What exists is competition water, product guidance, a few blind tastings and habit. Each row says which of those it rests on.</p>
   </div>
   <div class="tablewrap"><table>
     <thead><tr><th>Coffee</th><th>GH</th><th>KH</th><th>Lean on</th><th>Why</th><th>Basis</th></tr></thead>
     <tbody id="pairs"></tbody>
   </table></div>
+  <h3>What competitors brewed with</h3>
+  <p class="lede">Recent Brewers Cup and AeroPress waters, almost all blends of Apax's three concentrates. "Load" scales the blend onto this page's Apax-style waters, assuming each is worth about 3.5 g/L of the real thing. That is an approximation, so treat it as a direction rather than a copy.</p>
+  <div class="tablewrap"><table style="min-width:720px">
+    <thead><tr><th>Who</th><th>Coffee</th><th>Water</th><th>Why, in their words</th><th></th></tr></thead>
+    <tbody id="champs"></tbody>
+  </table></div>
   <div class="note">
-    <b>Two findings that cut against the folklore</b>
-    <p>In Royal Coffee's double-blind round on a high-scoring Mexican coffee, plain distilled water took the highest total score, with an SCA-spec calcium water a hair behind. And on Ethiopian washed and natural lots at three roast levels, calcium water was preferred nearly everywhere; only on the light washed coffee did magnesium keep pace. High bicarbonate lost on everything except the darkest roasts.</p>
+    <b>What the research says, and why it is humbling</b>
+    <p>The best controlled work finds the calcium versus magnesium choice smaller than coffee folklore suggests. A 2026 sensory study in the <i>Journal of Food Science</i> (one Colombian coffee) found trained panels could not reliably tell calcium from magnesium hardness apart, and concluded that getting bicarbonate right matters more. A 2024 lab study found calcium and magnesium at normal brewing levels did not increase how much acid gets extracted; any effect is more likely on how the cup is perceived.</p>
+    <p>Older trade tastings point the same way. In Royal Coffee's double-blind round, plain distilled water scored highest, with an SCA-spec calcium water a hair behind. On Ethiopian lots, calcium water was preferred nearly everywhere and high bicarbonate lost on everything except dark roasts.</p>
+    <p>So set the buffer first, then tune hardness by taste. The table above is where people start, and the cup doser below is how to find your own answer.</p>
   </div>
+</div></section>
+
+<section id="cup"><div class="wrap">
+  <div class="sec-head">
+    <h2>Dose the cup</h2>
+    <p class="lede">Add drops of your concentrates to a finished cup and see what each drop does. Minerals added after brewing taste about the same as the same amount in the brew water (Scott Rao, after Samo Smrke; Apax agrees), so a good cup can be turned into a water recipe and made again.</p>
+  </div>
+  <div class="bench">
+    <div class="panel">
+      <div class="panel-head"><h3>The cup</h3><span class="label" id="cup-hint"></span></div>
+      <div class="fields">
+        <label class="field wide"><span class="label">Coffee</span><input type="text" id="cup-name" placeholder="e.g. Kenya Kiambu AA, washed" maxlength="80" style="width:100%;font:500 1rem var(--f-body);padding:.45rem .55rem;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:4px"></label>
+        <label class="field"><span class="label">Brewed with</span><select id="cup-base"></select></label>
+        <label class="field"><span class="label">Coffee in the cup, g</span><input type="number" id="cup-g" min="10" max="2000" step="1" value="250"></label>
+      </div>
+      <div class="chips" id="cup-presets">
+        <button class="chip" data-g="250">Filter 250 g</button><button class="chip" data-g="40">Espresso 40 g</button><button class="chip" data-g="350">Mug 350 g</button>
+      </div>
+      <div class="drops" id="cup-drops"></div>
+      <details>
+        <summary>Count your drops: how many drops make a gram, per bottle</summary>
+        <p style="font-size:.85rem;color:var(--muted);margin-top:.6rem">Tare a small cup, then drip a bottle into it until the scale shows 1 g, or 5 g for a steadier count. Enter the number of drops and the weight. Droppers differ, so do this once per bottle. Until you do, 20 drops per gram is assumed.</p>
+        <div class="drops" id="cup-calib" style="margin-top:.6rem"></div>
+      </details>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>What the cup now holds</h3><span class="label">ppm as CaCO<sub>3</sub></span></div>
+      <div class="cupres" id="cup-res"></div>
+      <div class="out" id="cup-out"></div>
+      <div class="verdicts" id="cup-notes"></div>
+      <div class="acts">
+        <button class="btn pri" id="cup-bake">Make this as a water</button>
+        <button class="btn" id="cup-save">Save to my log</button>
+        <button class="btn" id="cup-reset">Clear drops</button>
+      </div>
+      <p style="font-size:.82rem;color:var(--muted)">"Make this as a water" loads the cup's totals into the mixer above, so you get grams per litre for a whole batch. Brewing with that water will extract a little differently from dosing afterwards, so expect close rather than identical.</p>
+    </div>
+  </div>
+  <h3>My log</h3>
+  <div class="log" id="cup-log"></div>
+  <p style="font-size:.82rem;color:var(--muted)">The log is saved in this browser only.</p>
 </div></section>
 
 <section id="machine"><div class="wrap">
@@ -480,6 +547,10 @@ select{width:100%;font:500 .95rem var(--f-body);padding:.5rem .55rem;background:
     <li><a href="https://apaxlab.com/blogs/news/how-to-use-our-mineral-concentrates">Apax Lab, dosing</a>, <a href="https://apaxlab.com/blogs/news/when-to-use-jamm-2">when to use Jamm</a>, <a href="https://apaxlab.com/blogs/news/when-to-use-lylac-3">when to use Lylac</a>, <a href="https://apaxlab.com/blogs/news/apax-lab-recipes">recipes</a></li>
     <li><a href="https://dailycoffeenews.com/2024/07/05/apax-lab-mineral-concentrates-are-ready-to-rock-your-coffee">Daily Coffee News on Apax Lab</a></li>
     <li><a href="https://thirdwavewater.com/collections/all">Third Wave Water product pages</a></li>
+    <li>Rune et al., <a href="https://ift.onlinelibrary.wiley.com/doi/10.1111/1750-3841.71434">"Impact of Water Composition on Coffee Sensory Properties"</a>, Journal of Food Science 2026 (abstract-level summary; full text not read)</li>
+    <li>Bratthäll, Figueira &amp; Nording, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10907646/">"Influence of divalent cations on the extraction of organic acids in coffee"</a>, Heliyon 2024</li>
+    <li><a href="https://apaxlab.com/blogs/hall-of-fames">Apax Lab, champions' water recipes</a>: Wölfl, Suki Ma, Rodas, Leo, June Simon, Norouzi, Slootmans, Phillips, Carranza</li>
+    <li><a href="https://note.com/brewers/n/n2621e52b00cb?hl=en">Angie Molina, World Brewers Cup 2026 recipe</a></li>
     <li>SCA Water Quality Handbook (2018) zone of GH 50–175 and KH 40–75 is quoted as widely cited; the handbook itself is not free to read.</li>
   </ol>
 </div></section>
@@ -549,18 +620,33 @@ const AN=[
 ];
 
 const PAIRS=[
- ['Washed Ethiopia, Geisha, floral lots','50–70','20–30','Calcium + potassium (Light & Bright), or Apax Lylac','Low buffer keeps florals and acidity loud; high alkalinity erases what you paid for','b','Lotus, Apax'],
- ['Washed Kenya and other very high-acid coffees','60–90','30–45','More buffer than for Ethiopia; Apax Tonik','Enough KH to turn sharp into juicy, without flattening it','c','Inference from KH behavior; Apax'],
- ['Washed Colombia, Central America','70–90','35–45','Rao / Perger or Simple & Sweet','Balanced all-rounder zone; Lylac for Pink Bourbon, Chiroso and Central American florals','b','Rao, Lotus, Apax'],
- ['Naturals','70–90','30–45','Apax Jamm; a little sodium in the buffer','Sweetness and body; sodium smooths ferment notes. Keep KH moderate or naturals turn dull','b','Apax, Lotus'],
- ['Anaerobic, yeast and other experimental ferments','70–90','35–50','Apax Jamm; sodium-leaning buffer','Jamm is pitched to smooth sharp or funky notes','b','Apax'],
- ['Honey process','60–90','30–40','Jamm for weight or Lylac for elegance','Apax recommends both, depending on the goal','b','Apax'],
- ['Brazil, Sumatra and other low-acid, chocolatey coffees','80–100','25–40','Jamm; do not over-buffer','There is little acidity to spare, so extra KH leaves the cup flat','c','Apax; inference'],
+ ['Washed Kenya','50–70','20–30','Calcium + potassium (Light & Bright), or Tonik-style','Low buffer lets the big, juicy acidity lead. The 2026 Iranian AeroPress champion\'s washed Kenya water was mostly Tonik, to push acidity','d','Norouzi 2026; Lotus / Hedrick'],
+ ['Washed Ethiopia','50–70','20–30','Lylac-style with some Tonik; magnesium-leaning','Florals and a silky texture without losing acidity. The Belgian AeroPress champion led with Lylac on a Yirgacheffe and kept Tonik to hold the acidity','d','Slootmans 2026; Apax'],
+ ['Natural Ethiopia','60–80','25–35','Jamm-style plus a little magnesium and bicarbonate','Sweetness and mouthfeel, with a fermented edge softened. The French AeroPress champion added magnesium chloride and bicarbonate drops to Jamm','d','Phillips 2026; Apax'],
+ ['Natural or anaerobic Geisha','55–70','20–30','Lylac + Jamm, little or no Tonik','Berry sweetness and silky texture. Three of the champion waters below lead with Lylac and Jamm','d','Wölfl 2024, Suki Ma, Leo 2025'],
+ ['Washed Geisha, floral washed Central America','55–70','20–30','Lylac-heavy','Florals and texture first; the Guatemalan 2024 champion used four parts Lylac to two Jamm and one Tonik','d','Rodas 2024; Apax'],
+ ['Washed Colombia, Central America','70–90','35–45','Rao / Perger or Simple & Sweet','Balanced all-rounder zone; Lylac for Pink Bourbon, Chiroso and other floral lots','b','Rao, Lotus, Apax'],
+ ['Honey process','60–90','30–40','Equal Tonik, Jamm and Lylac; or Jamm for weight','The 2026 El Salvador AeroPress champion used equal drops of all three on a honey Pacamara','d','Carranza 2026; Apax'],
+ ['Other naturals and experimental ferments','70–90','30–45','Jamm-style; a little sodium in the buffer','Sweetness and body; sodium smooths funk. Keep KH moderate or naturals turn dull','b','Apax, Lotus'],
+ ['Brazil, Sumatra and other low-acid, chocolatey coffees','80–100','25–40','Jamm-style; do not over-buffer','There is little acidity to spare, so extra KH leaves the cup flat','c','Apax; inference'],
  ['Dark roast, robusta','50–80','50–75','Sodium bicarbonate','High bicarbonate did better on dark roasts in Royal\'s tasting; sodium counteracts bitterness','a','Royal Coffee, Rao'],
  ['Light-roast espresso','20–40','45–55','Potassium buffer, small magnesium dose','Espresso needs more buffer than filter; low hardness keeps it machine-friendly','b','Lotus / Hedrick, Rao'],
  ['Milk drinks','80–100','50–60','About 2:1 GH to KH','Fuller extraction that still reads through milk','c','K. Chou, after Water for Coffee']
 ];
-const EV={a:'blind tasting',b:'maker guidance',c:'rule of thumb'};
+// t/j/l = Apax Tonik/Jamm/Lylac. gpl = total grams per litre when the source gives grams; null = drops (ratio only).
+const CHAMPS=[
+ {who:'Martin Wölfl',ev:'World Brewers Cup 2024, champion',coffee:'Geisha, Finca Maya, Panama; two-stage fermentation',water:'1 g Tonik, 1.5 g Jamm, 1.5 g Lylac per litre',why:'Sweet, round and balanced, and simple to repeat at any venue',t:1,j:1.5,l:1.5,gpl:4},
+ {who:'Suki Ma',ev:'Swiss Brewers Cup, champion',coffee:'Red Geisha, anaerobic natural, Finca La Negrita',water:'0.5 g Tonik, 1 g Jamm, 1.5 g Lylac per litre of demineralized water',why:'Berry sweetness and a silky texture',t:.5,j:1,l:1.5,gpl:3},
+ {who:'Raul Rodas',ev:'Guatemala Brewers Cup 2024, champion',coffee:'Washed Geisha, Finca El Líbano, Acatenango',water:'1 g Tonik, 2 g Jamm, 4 g Lylac per litre of distilled water',why:'Brightness, texture and floral notes',t:1,j:2,l:4,gpl:7},
+ {who:'Leo (Kevin de Leon)',ev:'Guatemala Brewers Cup 2025, champion',coffee:'Geisha blend: 70% natural, 30% washed',water:'2 g Jamm, 1 g Lylac per litre of demineralized water',why:'Floral and tropical notes, sweetness, silky texture',t:0,j:2,l:1,gpl:3},
+ {who:'June Simon',ev:'German Brewers Cup, champion',coffee:'Natural Geisha, Finca Libre, Nicaragua',water:'Tonik, Jamm and Lylac at 1 : 1.5 : 1.5 (units not given)',why:'Tonik for a fresher cup, Jamm for sweetness',t:1,j:1.5,l:1.5,gpl:null},
+ {who:'Fateme Norouzi',ev:'Iranian AeroPress 2026, champion',coffee:'Washed Kenya',water:'7 drops Tonik, 3 Jamm, 2 Lylac in 450 g distilled water',why:'Tonik to emphasize acidity; the others to soften a drying finish',t:7,j:3,l:2,gpl:null},
+ {who:'Guiliem Slootmans',ev:'Belgian AeroPress 2026, champion',coffee:'Washed Ethiopia, Yirgacheffe (JARC 74110, 74112)',water:'4 drops Lylac, 3 Jamm, 3 Tonik in 1.5 L low-ppm water',why:'Lylac for texture, Jamm for honey sweetness, Tonik to keep acidity',t:3,j:3,l:4,gpl:null},
+ {who:'Thomas Phillips',ev:'French AeroPress 2026, champion',coffee:'Natural Ethiopia',water:'Low-mineral bottled water (about 50 ppm), 1 mL Jamm, 2 drops of a magnesium chloride and baking soda mix, 2 drops of another brand\'s concentrate',why:'Sweetness and mouthfeel; softening a fermented edge',t:0,j:1,l:0,gpl:null},
+ {who:'Douglas Carranza',ev:'El Salvador AeroPress 2026, champion',coffee:'Honey Pacamara',water:'2 drops each of Tonik, Jamm and Lylac in 500 mL of 118–130 ppm water',why:'Sweetness, body and length',t:1,j:1,l:1,gpl:null},
+ {who:'Angie Molina',ev:'World Brewers Cup 2026, 6th',coffee:'Natural Green Tip Geisha, Mount Totumas, Panama',water:'20 ppm calcium, 20 ppm magnesium, 10 ppm sodium sulfate, 10 ppm potassium (no Apax)',why:'Calcium for mouthfeel, magnesium for sweetness, sulfate for aroma, potassium for aftertaste',t:null}
+];
+const EV={a:'blind tasting',b:'maker guidance',c:'rule of thumb',d:'competition water'};
 
 /* ---------- chemistry ---------- */
 // ppm as CaCO3 delivered by 1 g of salt in 1 L
@@ -758,6 +844,123 @@ $('blends').addEventListener('click',e=>{
   calc(); selCard(); $('bench').scrollIntoView();
 });
 
+/* ---------- competitor waters ---------- */
+function loadParts(t,j,l,scale){
+  const r=blendOf(['',t,j,l]);
+  state.sel=null; $('in-gh').value=Math.round(r.gh*scale); $('in-kh').value=Math.round(r.kh*scale);
+  $('in-kshare').value=Math.round(r.k/5)*5; $('in-ca').value=Math.round(r.ca/5)*5; $('in-mgcl').value=0;
+  calc(); selCard(); $('bench').scrollIntoView();
+}
+$('champs').innerHTML=CHAMPS.map((c,i)=>`<tr><td><b>${esc(c.who)}</b><br><span style="font-size:.8rem;color:var(--muted)">${esc(c.ev)}</span></td><td>${esc(c.coffee)}</td><td>${esc(c.water)}</td><td>${esc(c.why)}</td><td>${c.t===null?'':`<button class="btn" data-champ="${i}">Load</button>`}</td></tr>`).join('');
+$('champs').addEventListener('click',e=>{
+  const b=e.target.closest('[data-champ]'); if(!b)return;
+  const c=CHAMPS[+b.dataset.champ];
+  loadParts(c.t,c.j,c.l,c.gpl?c.gpl/3.5:1);
+});
+
+/* ---------- dose the cup ---------- */
+// what each bottle adds: GH from magnesium or calcium, KH from sodium or potassium
+const ROLE={epsom:'mg',mgcl:'mgcl',cacl:'ca',soda:'na',khco3:'k'};
+const cup={drops:{},dpg:{}};
+function cupLoad(){try{const d=JSON.parse(localStorage.getItem('bwb-dpg')||'null');if(d)cup.dpg=d}catch(e){}}
+function cupSaveDpg(){try{localStorage.setItem('bwb-dpg',JSON.stringify(cup.dpg))}catch(e){}}
+function getLog(){try{return JSON.parse(localStorage.getItem('bwb-log')||'[]')||[]}catch(e){return []}}
+function setLog(l){try{localStorage.setItem('bwb-log',JSON.stringify(l.slice(0,60)))}catch(e){}}
+const dpgOf=id=>cup.dpg[id]>0?cup.dpg[id]:20;
+function cupBases(){
+  const o=[['zero','Plain ZeroWater / distilled'],['mixer','The mixer\'s current target']].concat(R.map(r=>[r.id,r.name+' ('+r.gh+' / '+r.kh+')']));
+  const cur=$('cup-base').value||'woc';
+  $('cup-base').innerHTML=o.map(x=>`<option value="${x[0]}">${esc(x[1])}</option>`).join('');
+  $('cup-base').value=o.some(x=>x[0]===cur)?cur:'zero';
+}
+function baseParts(id){
+  if(id==='zero')return {mg:0,mgcl:0,ca:0,na:0,k:0};
+  let gh,kh,ca,k,mc;
+  if(id==='mixer'){gh=+$('in-gh').value||0;kh=+$('in-kh').value||0;ca=+$('in-ca').value;k=+$('in-kshare').value;mc=+$('in-mgcl').value;
+    if(!K('cacl').on)ca=0; else if(!K('epsom').on&&!K('mgcl').on)ca=100;
+    if(!K('khco3').on)k=0; else if(!K('soda').on)k=100;
+    if(!K('mgcl').on)mc=0; else if(!K('epsom').on)mc=100;}
+  else{const r=R.find(x=>x.id===id);gh=r.gh;kh=r.kh;ca=r.ca||0;k=r.k||0;mc=r.mc||0}
+  const caGH=gh*ca/100, mgGH=gh-caGH, kKH=kh*k/100;
+  return {mg:mgGH*(1-mc/100),mgcl:mgGH*mc/100,ca:caGH,na:kh-kKH,k:kKH};
+}
+function perDrop(b,g){return b.s*b.ppm/dpgOf(b.id)/g}
+function renderCupBottles(){
+  const g=Math.max(1,+$('cup-g').value||250), on=KIT.filter(b=>b.on);
+  $('cup-drops').innerHTML=on.length?on.map(b=>{const v=cup.drops[b.id]||0,adds=ROLE[b.id]==='na'||ROLE[b.id]==='k'?'KH':'GH';
+    return `<div class="drop-row"><div><b>${b.name}</b><small>+${n(perDrop(b,g),perDrop(b,g)<10?1:0)} ${adds} per drop in this cup · ${b.s} g/L bottle</small></div>
+    <div class="stepper"><button data-step="-1" data-id="${b.id}" aria-label="One drop less of ${b.name}">−</button><input type="number" min="0" max="500" step="1" id="drops-${b.id}" data-id="${b.id}" value="${v}" aria-label="Drops of ${b.name}"><button data-step="1" data-id="${b.id}" aria-label="One drop more of ${b.name}">+</button></div></div>`}).join('')
+    :'<p class="empty" style="padding:.7rem">Tick at least one bottle under "My bottles" in the mixer.</p>';
+  $('cup-calib').innerHTML=on.map(b=>`<div class="drop-row"><div><b>${b.name}</b><small>${n(dpgOf(b.id),1)} drops per gram${cup.dpg[b.id]>0?'':' (assumed)'}</small></div>
+    <div class="calib"><input type="number" min="1" step="1" id="cal-n-${b.id}" data-id="${b.id}" placeholder="drops" aria-label="Drops counted for ${b.name}"> drops in <input type="number" min="0.1" step="0.1" id="cal-g-${b.id}" data-id="${b.id}" value="1" aria-label="Grams weighed for ${b.name}"> g</div></div>`).join('');
+}
+function cupCalc(){
+  const g=Math.max(1,+$('cup-g').value||250), base=baseParts($('cup-base').value), add={mg:0,mgcl:0,ca:0,na:0,k:0};
+  KIT.forEach(b=>{if(!b.on)return;const d=cup.drops[b.id]||0;add[ROLE[b.id]]+=d*perDrop(b,g)});
+  const tot={};Object.keys(add).forEach(k=>tot[k]=base[k]+add[k]);
+  const gh0=base.mg+base.mgcl+base.ca, kh0=base.na+base.k, gh=tot.mg+tot.mgcl+tot.ca, kh=tot.na+tot.k;
+  cup.tot=tot; cup.gh=gh; cup.kh=kh;
+  $('cup-hint').textContent=g+' g';
+  $('cup-res').innerHTML=`<div><span>GH</span><b>${n(gh,0)}</b><span>was ${n(gh0,0)}</span></div><div><span>KH</span><b>${n(kh,0)}</b><span>was ${n(kh0,0)}</span></div><div><span>Ratio</span><b>${kh>0?n(gh/kh)+':1':'–'}</b><span>GH to KH</span></div>`;
+  const row=(c,l,sub,v)=>`<div class="out-row"><div><span class="sw" style="background:var(${c})"></span>${l}<small>${sub}</small></div><b>${v}</b></div>`;
+  const pct=(a,b)=>b>0?Math.round(a/b*100)+'%':'–';
+  $('cup-out').innerHTML=
+    row('--mg','Magnesium hardness',`added ${n(add.mg+add.mgcl,1)}`,n(tot.mg+tot.mgcl,0))+
+    row('--ca','Calcium hardness',`added ${n(add.ca,1)} · ${pct(tot.ca,gh)} of GH`,n(tot.ca,0))+
+    row('--na','Sodium buffer',`added ${n(add.na,1)} · sodium ≈ ${n(tot.na*0.4594,0)} mg/L`,n(tot.na,0))+
+    row('--k','Potassium buffer',`added ${n(add.k,1)} · ${pct(tot.k,kh)} of KH`,n(tot.k,0));
+  const v=[], esp=g<80;
+  if(!esp&&kh>45)v.push(['warn','KH over 45 in a filter cup usually reads flat or chalky.']);
+  if(!esp&&gh>100)v.push(['warn','GH over 100 tends toward heavy, muddy or drying.']);
+  if(kh>0&&gh/kh<1.3&&!esp)v.push(['warn','Hardness close to buffer (under 1.3:1) often tastes flat.']);
+  if(tot.na*0.4594>30)v.push(['warn','Sodium above 30 mg/L can start to taste salty.']);
+  if(!v.length)v.push(['good',esp?'Espresso tolerates far more buffer than filter; judge by taste.':'Inside the range most filter recipes use.']);
+  $('cup-notes').innerHTML=v.map(x=>`<div class="${x[0]}">${x[1]}</div>`).join('');
+}
+function cupAll(){renderCupBottles();cupCalc()}
+$('cup-drops').addEventListener('click',e=>{
+  const b=e.target.closest('[data-step]'); if(!b)return;
+  const id=b.dataset.id; cup.drops[id]=Math.max(0,(cup.drops[id]||0)+(+b.dataset.step));
+  $('drops-'+id).value=cup.drops[id]; cupCalc();
+});
+$('cup-drops').addEventListener('input',e=>{const id=e.target.dataset.id;if(!id)return;cup.drops[id]=Math.max(0,Math.round(+e.target.value||0));cupCalc()});
+$('cup-calib').addEventListener('change',e=>{
+  const id=e.target.dataset.id; if(!id)return;
+  const c=+$('cal-n-'+id).value, w=+$('cal-g-'+id).value;
+  if(c>0&&w>0){cup.dpg[id]=c/w;cupSaveDpg();cupAll()}
+});
+$('cup-presets').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){$('cup-g').value=b.dataset.g;cupAll()}});
+$('cup-g').addEventListener('input',cupAll);
+$('cup-base').addEventListener('change',cupCalc);
+$('cup-reset').addEventListener('click',()=>{cup.drops={};cupAll()});
+$('cup-bake').addEventListener('click',()=>{
+  const t=cup.tot, gh=cup.gh, kh=cup.kh, mgAll=t.mg+t.mgcl;
+  state.sel=null; $('in-gh').value=Math.round(gh); $('in-kh').value=Math.round(kh);
+  $('in-ca').value=gh>0?Math.round(t.ca/gh*20)*5:0; $('in-kshare').value=kh>0?Math.round(t.k/kh*20)*5:0;
+  $('in-mgcl').value=mgAll>0?Math.round(t.mgcl/mgAll*20)*5:0;
+  calc(); selCard(); $('mixer').scrollIntoView();
+});
+function drawLog(){
+  const l=getLog();
+  $('cup-log').innerHTML=l.length?l.map((x,i)=>`<div class="log-item"><div><b>${esc(x.name||'Unnamed cup')}</b> <span class="num">· GH ${x.gh} / KH ${x.kh}</span><small>${esc(x.date)} · ${esc(x.baseName)} · ${x.g} g · ${esc(x.dropsText||'no drops')}</small></div><div class="acts"><button class="btn" data-logload="${i}">Load</button><button class="btn" data-logdel="${i}">Delete</button></div></div>`).join('')
+   :'<p class="empty">Nothing saved yet. Dose a cup you like, name the coffee, then press "Save to my log".</p>';
+}
+$('cup-save').addEventListener('click',()=>{
+  const sel=$('cup-base'), parts=KIT.filter(b=>b.on&&(cup.drops[b.id]||0)>0).map(b=>cup.drops[b.id]+' '+b.name);
+  const l=getLog();
+  l.unshift({name:$('cup-name').value.trim(),date:new Date().toISOString().slice(0,10),base:sel.value,baseName:sel.options[sel.selectedIndex].text,g:+$('cup-g').value,drops:{...cup.drops},dropsText:parts.join(', '),gh:Math.round(cup.gh),kh:Math.round(cup.kh)});
+  setLog(l); drawLog();
+});
+$('cup-log').addEventListener('click',e=>{
+  const ld=e.target.closest('[data-logload]'), dl=e.target.closest('[data-logdel]'), l=getLog();
+  if(ld){const x=l[+ld.dataset.logload];$('cup-name').value=x.name||'';$('cup-base').value=x.base;if($('cup-base').value!==x.base)$('cup-base').value='zero';$('cup-g').value=x.g;cup.drops={...x.drops};cupAll();$('cup').scrollIntoView()}
+  if(dl){l.splice(+dl.dataset.logdel,1);setLog(l);drawLog()}
+});
+// keep the cup in step with the bottles and the mixer
+$('kit').addEventListener('input',cupAll);
+$('b-use').addEventListener('click',cupAll);
+['in-gh','in-kh','in-kshare','in-ca','in-mgcl'].forEach(id=>$(id).addEventListener('input',()=>{if($('cup-base').value==='mixer')cupCalc()}));
+
 /* ---------- taste sliders + start buttons ---------- */
 $('in-tk').addEventListener('input',e=>{state.sel=null;$('in-kh').value=e.target.value;calc();selCard()});
 $('in-tg').addEventListener('input',e=>{state.sel=null;$('in-gh').value=e.target.value;calc();selCard()});
@@ -815,7 +1018,7 @@ function spy(){
 window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(spy)}},{passive:true});
 window.addEventListener('resize',spy);
 
-load(); renderKit(); drawRecipes(); pick('bh'); build(); spy();
+load(); cupLoad(); renderKit(); drawRecipes(); pick('bh'); build(); cupBases(); cupAll(); drawLog(); spy();
 })();
 </script>
 </body>
