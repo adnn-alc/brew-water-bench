@@ -186,7 +186,7 @@ select{width:100%;font:500 .95rem var(--f-body);padding:.5rem .55rem;background:
 
 <nav><div class="wrap" id="navlinks">
   <a class="brand" href="#top"><svg viewBox="0 0 32 40" aria-hidden="true"><path d="M16 0C7.5 12.5 0 21 0 30.5a16 16 0 0 0 32 0C32 21 24.5 12.5 16 0z"/></svg>Brew Water Bench</a>
-  <a href="#start">Start</a><a href="#bench">Map + mixer</a><a href="#minerals">Minerals</a><a href="#together">How it fits</a><a href="#recipes">Recipes</a><a href="#pairing">By coffee</a><a href="#machine">Espresso machine</a><a href="#taste">Dial in by taste</a><a href="#products">Products</a><a href="#sources">Sources</a>
+  <a href="#start">Start</a><a href="#bench">Map + mixer</a><a href="#minerals">Minerals</a><a href="#together">How it fits</a><a href="#recipes">Recipes</a><a href="#apax">Apax-style</a><a href="#pairing">By coffee</a><a href="#machine">Espresso machine</a><a href="#taste">Dial in by taste</a><a href="#products">Products</a><a href="#sources">Sources</a>
 </div><div class="prog" id="prog"></div></nav>
 
 <header class="hero" id="top"><div class="wrap">
@@ -339,6 +339,29 @@ select{width:100%;font:500 .95rem var(--f-body);padding:.5rem .55rem;background:
   <div class="recipes" id="rlist"></div>
 </div></section>
 
+<section id="apax"><div class="wrap">
+  <div class="sec-head">
+    <h2>Make your own Apax-style water</h2>
+    <p class="lede">Apax Lab lists the salts in Tonik, Jamm and Lylac but not how much of each, and nobody has published a lab analysis. The three waters below are approximations built from the ingredient lists, Apax's own taste descriptions and their 90–120 ppm working range. They are untested against the real thing.</p>
+  </div>
+  <div class="two">
+    <div class="prose">
+      <h3>How close can you get</h3>
+      <p><b>Lylac</b> is the closest. It is the only one built on Epsom salt and has no calcium, which an Epsom, baking soda and potassium kit can match.</p>
+      <p><b>Tonik</b> and <b>Jamm</b> use magnesium chloride where these use Epsom, and Tonik adds table salt while Jamm adds potassium chloride. The hardness and buffer match, but the anions do not. Ticking a magnesium chloride bottle in the mixer brings them closer.</p>
+      <p>Like the originals, all three contain chloride or calcium, except Lylac-style. Keep them out of an espresso machine.</p>
+    </div>
+    <div class="prose">
+      <h3>Blending by coffee</h3>
+      <p>Apax suggests mixing the three by coffee. Make a bottle of each, then combine them in these proportions, or load the blend straight into the mixer to make it in one go. Ratios as published by Wildkaffee.</p>
+    </div>
+  </div>
+  <div class="tablewrap"><table style="min-width:560px">
+    <thead><tr><th>Coffee</th><th>Tonik</th><th>Jamm</th><th>Lylac</th><th>Blend</th><th></th></tr></thead>
+    <tbody id="blends"></tbody>
+  </table></div>
+</div></section>
+
 <section id="pairing"><div class="wrap">
   <div class="sec-head">
     <h2>Starting points by coffee</h2>
@@ -415,7 +438,7 @@ select{width:100%;font:500 .95rem var(--f-body);padding:.5rem .55rem;background:
       </ol>
       <p>Start with big gaps, such as 10, 50, 100 and 150 KH at a fixed hardness. You may not be able to tell 10 from 30. Narrow the range on the next round, then repeat for GH.</p>
       <h3>Measuring</h3>
-      <p>A TDS pen measures how well the water conducts electricity and multiplies by about 0.5 to show "ppm". It cannot tell hardness from alkalinity, and its number is not the mg/L of minerals: an 80 / 40 water holds about 162 mg/L by weight but reads near 130. The mixer and every recipe card show the reading to expect, worked out from each ion's conductivity, good to roughly 10%. Use the pen as a batch check: ZeroWater should read 000 before you start, and the same recipe should land on the same number every time. Aquarium GH and KH drop-titration kits can. If you only buy one, measure KH. Weigh salts on a 0.01 g scale, and remember Epsom salt is about half crystal water by weight, which every figure here already accounts for.</p>
+      <p>A TDS pen measures how well the water conducts electricity and multiplies by about 0.5 to show "ppm". It cannot tell hardness from alkalinity, and its number is not the mg/L of minerals: an 80 / 40 water holds about 162 mg/L by weight but reads near 130. The mixer and every recipe card show the reading to expect, worked out from each ion's conductivity, good to roughly 10%. Use the pen as a batch check: ZeroWater should read 000 before you start, and the same recipe should land on the same number every time. Aquarium GH and KH drop-titration kits can tell them apart. If you only buy one, measure KH. Weigh salts on a 0.01 g scale, and remember Epsom salt is about half crystal water by weight, which every figure here already accounts for.</p>
     </div>
   </div>
 </div></section>
@@ -487,6 +510,14 @@ const R=[
   how:'Per L: 0.10 g Epsom, 0.04 g MgCl₂·6H₂O, 0.03 g CaCl₂, 0.034 g NaHCO₃, 0.04 g KHCO₃',note:'Gagné\'s favorite in blind testing. About two parts magnesium to one part calcium.'},
  {id:'eils',name:'Dan Eils',by:'via Scott Rao',gh:118,kh:50,k:100,ca:60,mc:100,use:'filter',safe:0,kit:0,clGH:118,
   how:'Per L: 0.10 g MgCl₂·6H₂O, 0.076 g CaCl₂, 0.10 g KHCO₃',note:'All-chloride hardness with a potassium buffer. Gagné\'s second favorite.'},
+ {id:'half',name:'Half and half',by:'Brew Water Bench',gh:60,kh:25,k:50,ca:50,use:'filter',safe:0,kit:1,clGH:30,
+  how:'Calcium and Epsom for 30 GH each, baking soda and potassium for 12.5 KH each',note:'Light & Bright\'s numbers with half the calcium swapped for magnesium. A middle ground for comparing the two.'},
+ {id:'tonik',name:'Tonik-style',by:'DIY approximation of Apax Tonik',gh:60,kh:22,k:27,ca:33,use:'filter',safe:0,kit:1,clGH:20,apax:1,
+  how:'Two thirds magnesium, one third calcium; buffer mostly baking soda',note:'Aimed at brightness and juicy acidity: more magnesium, low buffer, sodium-led. Apax pairs Tonik with washed and fruit-driven coffees.'},
+ {id:'jamm',name:'Jamm-style',by:'DIY approximation of Apax Jamm',gh:65,kh:28,k:71,ca:69,use:'filter',safe:0,kit:1,clGH:45,apax:1,
+  how:'Two thirds calcium, one third magnesium; buffer mostly potassium',note:'Aimed at sweetness and a creamy body: calcium-led, potassium buffer. Apax pairs Jamm with naturals, honeys and fermented lots.'},
+ {id:'lylac',name:'Lylac-style',by:'DIY approximation of Apax Lylac',gh:55,kh:23,k:65,use:'filter',safe:1,kit:1,clGH:0,apax:1,
+  how:'All magnesium from Epsom, no calcium; buffer mostly potassium',note:'Aimed at florals and a silky finish: sulfate, no calcium, like the original. Apax pairs Lylac with Ethiopia, Panama, Geisha and Sidra.'},
  {id:'melb',name:'Melbourne',by:'Barista Hustle',gh:24,kh:12,k:0,use:'filter',safe:1,kit:1,clGH:0,
   how:'23.7 g Mg conc. + 11.5 g buffer per kg',note:'Approximates Melbourne tap water. Very soft; expect high, unbuffered acidity.'},
  {id:'woc',name:'WOC Budapest',by:'Barista Hustle',gh:51,kh:40,k:0,use:'filter',safe:1,kit:1,clGH:0,
@@ -692,10 +723,10 @@ $('cations').innerHTML=CAT.map(tile).join('');
 $('anions').innerHTML=AN.map(tile).join('');
 
 /* ---------- recipes ---------- */
-const F=[['all','All'],['filter','Filter'],['espresso','Espresso'],['safe','Boiler-friendly'],['kit','Exact with my kit']];
+const F=[['all','All'],['filter','Filter'],['espresso','Espresso'],['safe','Boiler-friendly'],['kit','Exact with my kit'],['apax','Apax-style']];
 function drawRecipes(){
   $('rfilter').innerHTML=F.map(f=>`<button class="chip" data-f="${f[0]}" aria-pressed="${state.filter===f[0]}">${f[1]}</button>`).join('');
-  const list=R.filter(r=>state.filter==='all'||(state.filter==='safe'?r.safe:state.filter==='kit'?!missing(r).length:r.use===state.filter));
+  const list=R.filter(r=>state.filter==='all'||(state.filter==='safe'?r.safe:state.filter==='kit'?!missing(r).length:state.filter==='apax'?r.apax:r.use===state.filter));
   $('rlist').innerHTML=list.map(r=>{
     const cl=r.clGH*0.708;
     return `<div class="rc"><div><b>${esc(r.name)}</b><div style="color:var(--muted);font-size:.8rem">${esc(r.by)}</div></div>
@@ -708,6 +739,24 @@ $('rfilter').addEventListener('click',e=>{const b=e.target.closest('[data-f]');i
 $('rlist').addEventListener('click',e=>{const b=e.target.closest('[data-load]');if(b)pick(b.dataset.load,true)});
 
 $('pairs').innerHTML=PAIRS.map(p=>`<tr><td><b>${esc(p[0])}</b></td><td class="num">${p[1]}</td><td class="num">${p[2]}</td><td>${esc(p[3])}</td><td>${esc(p[4])}</td><td><span class="ev ${p[5]}">${EV[p[5]]}</span><br><span style="font-size:.78rem;color:var(--muted)">${esc(p[6])}</span></td></tr>`).join('');
+
+/* ---------- Apax-style blends ---------- */
+const BLENDS=[['All-round',2,1,1],['Washed',2.5,.5,1],['Natural',1,2.5,.5],['Honey',1,.5,2.5],['Heavily fermented',1,2,2],['Light roast',1,3,0],['Dark roast',3,0,1]];
+function blendOf(b){
+  const parts=[['tonik',b[1]],['jamm',b[2]],['lylac',b[3]]], tot=b[1]+b[2]+b[3];
+  let gh=0,kh=0,ca=0,k=0;
+  parts.forEach(([id,w])=>{const r=R.find(x=>x.id===id),f=w/tot;gh+=f*r.gh;kh+=f*r.kh;ca+=f*r.gh*(r.ca||0)/100;k+=f*r.kh*r.k/100});
+  return {gh,kh,ca:gh?ca/gh*100:0,k:kh?k/kh*100:0};
+}
+$('blends').innerHTML=BLENDS.map((b,i)=>{const tot=b[1]+b[2]+b[3],m=x=>Math.round(x/tot*1000)+' mL',r=blendOf(b);
+  return `<tr><td><b>${b[0]}</b></td><td class="num">${m(b[1])}</td><td class="num">${m(b[2])}</td><td class="num">${m(b[3])}</td><td class="num">GH ${n(r.gh,0)} / KH ${n(r.kh,0)}</td><td><button class="btn" data-blend="${i}">Load blend</button></td></tr>`}).join('');
+$('blends').addEventListener('click',e=>{
+  const b=e.target.closest('[data-blend]'); if(!b)return;
+  const r=blendOf(BLENDS[+b.dataset.blend]);
+  state.sel=null; $('in-gh').value=Math.round(r.gh); $('in-kh').value=Math.round(r.kh);
+  $('in-kshare').value=Math.round(r.k/5)*5; $('in-ca').value=Math.round(r.ca/5)*5; $('in-mgcl').value=0;
+  calc(); selCard(); $('bench').scrollIntoView();
+});
 
 /* ---------- taste sliders + start buttons ---------- */
 $('in-tk').addEventListener('input',e=>{state.sel=null;$('in-kh').value=e.target.value;calc();selCard()});
