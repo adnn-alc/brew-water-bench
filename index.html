@@ -422,7 +422,7 @@ select{width:100%;font:500 .95rem var(--f-body);padding:.5rem .55rem;background:
       <div class="drops" id="cup-drops"></div>
       <details>
         <summary>Count your drops: how many drops make a gram, per bottle</summary>
-        <p style="font-size:.85rem;color:var(--muted);margin-top:.6rem">Tare a small cup, then drip a bottle into it until the scale shows 1 g, or 5 g for a steadier count. Enter the number of drops and the weight. Droppers differ, so do this once per bottle. Until you do, 20 drops per gram is assumed.</p>
+        <p style="font-size:.85rem;color:var(--muted);margin-top:.6rem">Tare a small cup, then drip a bottle into it until the scale shows 1 g, or 5 g for a steadier count. Enter the number of drops and the weight. If every bottle has the same kind of dropper, one count is enough: use "Same dropper for every bottle". Count gram by gram rather than all at once, because many kitchen scales ignore slow drips. Until you count, 20 drops per gram is assumed.</p>
         <div class="drops" id="cup-calib" style="margin-top:.6rem"></div>
       </details>
     </div>
@@ -891,7 +891,8 @@ function renderCupBottles(){
     return `<div class="drop-row"><div><b>${b.name}</b><small>+${n(perDrop(b,g),perDrop(b,g)<10?1:0)} ${adds} per drop in this cup · ${b.s} g/L bottle</small></div>
     <div class="stepper"><button data-step="-1" data-id="${b.id}" aria-label="One drop less of ${b.name}">−</button><input type="number" min="0" max="500" step="1" id="drops-${b.id}" data-id="${b.id}" value="${v}" aria-label="Drops of ${b.name}"><button data-step="1" data-id="${b.id}" aria-label="One drop more of ${b.name}">+</button></div></div>`}).join('')
     :'<p class="empty" style="padding:.7rem">Tick at least one bottle under "My bottles" in the mixer.</p>';
-  $('cup-calib').innerHTML=on.map(b=>`<div class="drop-row"><div><b>${b.name}</b><small>${n(dpgOf(b.id),1)} drops per gram${cup.dpg[b.id]>0?'':' (assumed)'}</small></div>
+  $('cup-calib').innerHTML=`<div class="drop-row"><div><b>Same dropper for every bottle</b><small>Sets all bottles at once, including ones you tick later</small></div>
+    <div class="calib"><input type="number" min="1" step="1" id="cal-n-all" placeholder="drops" aria-label="Drops counted, all bottles"> drops in <input type="number" min="0.1" step="0.1" id="cal-g-all" value="1" aria-label="Grams weighed, all bottles"> g <button class="btn" id="cal-all" style="padding:.25rem .7rem">Apply to all</button></div></div>`+on.map(b=>`<div class="drop-row"><div><b>${b.name}</b><small>${n(dpgOf(b.id),1)} drops per gram${cup.dpg[b.id]>0?'':' (assumed)'}</small></div>
     <div class="calib"><input type="number" min="1" step="1" id="cal-n-${b.id}" data-id="${b.id}" placeholder="drops" aria-label="Drops counted for ${b.name}"> drops in <input type="number" min="0.1" step="0.1" id="cal-g-${b.id}" data-id="${b.id}" value="1" aria-label="Grams weighed for ${b.name}"> g</div></div>`).join('');
 }
 function cupCalc(){
@@ -928,6 +929,11 @@ $('cup-calib').addEventListener('change',e=>{
   const id=e.target.dataset.id; if(!id)return;
   const c=+$('cal-n-'+id).value, w=+$('cal-g-'+id).value;
   if(c>0&&w>0){cup.dpg[id]=c/w;cupSaveDpg();cupAll()}
+});
+$('cup-calib').addEventListener('click',e=>{
+  if(!e.target.closest('#cal-all'))return;
+  const c=+$('cal-n-all').value, w=+$('cal-g-all').value;
+  if(c>0&&w>0){KIT.forEach(b=>{cup.dpg[b.id]=c/w});cupSaveDpg();cupAll()}
 });
 $('cup-presets').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){$('cup-g').value=b.dataset.g;cupAll()}});
 $('cup-g').addEventListener('input',cupAll);
